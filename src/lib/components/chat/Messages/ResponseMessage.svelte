@@ -692,7 +692,10 @@
 								{#each message.files.filter((f) => ['image', 'file'].includes(f.type)) as file}
 									<div>
 										{#if file.type === 'image' || (file?.content_type ?? '').startsWith('image/')}
-											<Image src={file.url} alt={message.content} />
+											<!-- Not message.content: the response text is not a description of
+										     the image, and browsers render alt text when the image fails,
+										     which spills the whole message into the image's frame. -->
+											<Image src={file.url} alt={file.name || $i18n.t('Generated Image')} />
 										{:else}
 											<FileItem
 												item={file}
